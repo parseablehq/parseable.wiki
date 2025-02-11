@@ -19,7 +19,7 @@ Build an intuitive UI to visualize distributed traces (e.g., OpenTelemetry), all
 - Metrics correlation panel.
 - Documentation for developers and end-users.
 
-**Tech Stack:** React/JS(X), HTML+CSS, D3.js
+**Tech Stack:** React/JS(X), HTML+CSS
 
 **Repo:** https://github.com/parseablehq/console
 
