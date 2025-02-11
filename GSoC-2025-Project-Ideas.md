@@ -52,9 +52,9 @@ Mentor-designate: Devdutt Shenoi <devdutt@parseable.com> (@de-sh)
 
 Related issue: https://github.com/parseablehq/quest/issues/95
 
-## 3: Log Collector Sink for Vector, Fluentd, and OpenTelemetry
+## 3: Log Collector Sink for Vector, Vault and 
 
-Develop a Parseable sink for popular log collectors (Vector, Fluentd) to streamline log ingestion.
+Develop a Parseable sink for popular log collectors (Vector, Vault) to streamline log ingestion.
 ### Objectives
 - Implement a Vector sink in Rust (using Vector’s SDK).
 - Create Fluentd/Logstash plugins (Ruby/Java) to forward logs to Parseable.
@@ -66,7 +66,7 @@ Develop a Parseable sink for popular log collectors (Vector, Fluentd) to streaml
 - Configuration examples and performance benchmarks.
 - Contributor guide for extending to other collectors.
 
-**Tech Stack:** Rust (Vector), Ruby (Fluentd), OpenTelemetry Protocol (OTLP).
+**Tech Stack:** Rust (Vector), Ruby (Fluentd), Go (Vault), etc.
 
 Expected Time commitment: ~150 hours
 
