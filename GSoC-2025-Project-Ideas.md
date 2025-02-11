@@ -52,7 +52,7 @@ Mentor-designate: Devdutt Shenoi <devdutt@parseable.com> (@de-sh)
 
 Related issue: https://github.com/parseablehq/quest/issues/95
 
-## 3: Log Collector Sink for Vector, Vault and 
+## 3: Log Collector Sink for Vector, Vault and others
 
 Develop a Parseable sink for popular log collectors (Vector, Vault) to streamline log ingestion.
 ### Objectives
