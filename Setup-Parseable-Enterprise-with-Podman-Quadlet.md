@@ -8,8 +8,7 @@
 
 Create the rootless systemd Quadlet directory and copy your license files into it:
 
-```
-bash
+```bash
 mkdir -p ~/.config/containers/systemd
 cp /path/to/parseable_license.json ~/.config/containers/systemd/
 cp /path/to/parseable_license.sig ~/.config/containers/systemd/
