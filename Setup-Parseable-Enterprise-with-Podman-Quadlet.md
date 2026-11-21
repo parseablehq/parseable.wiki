@@ -88,7 +88,7 @@ systemctl --user start seaweedfs.service parseable-prism.service parseable-inges
 loginctl enable-linger "$USER"
 ```
 
-## Step 6: Verify the deployment
+## Step 5: Verify the deployment
 
 Confirm all four containers are running and report (healthy):
 
@@ -100,7 +100,7 @@ Parseable Prism UI: http://localhost:8000/
 Ingest Endpoint: http://localhost:8020/
 Query Endpoint: http://localhost:8010/
 
-## Common troubleshooting & management commands
+## Troubleshooting & management commands
 
 * View logs: `journalctl --user -u parseable-prism.service -f`
 * Restart a node: `systemctl --user restart parseable-ingest-one.service`
