@@ -4,14 +4,33 @@
 * Your valid Parseable Enterprise license files: parseable_license.json and parseable_license.sig.
 * Available host ports: 8000, 8010–8012, and 8020–8022.
 
-## Step 1: Prepare the Quadlet directory & license files
+## Step 1: Prepare the Quadlet directory & files
 
-Create the rootless systemd Quadlet directory and copy your license files into it:
+Create the rootless systemd Quadlet directory. Copy your license files and the unit files into it:
 
 ```bash
 mkdir -p ~/.config/containers/systemd
+
+## Copy the license files
 cp /path/to/parseable_license.json ~/.config/containers/systemd/
 cp /path/to/parseable_license.sig ~/.config/containers/systemd/
+
+## Copy all the volume files
+cp /path/to/ingest-staging.volume ~/.config/containers/systemd/ingest-staging.volume
+cp /path/to/query-hot-tier.volume ~/.config/containers/systemd/query-hot-tier.volume
+cp /path/to/seaweedfs-data.volume ~/.config/containers/systemd/seaweedfs-data.volume
+
+## Copy internal network files
+cp /path/to/parseable-internal.network ~/.config/containers/systemd/parseable-internal.network
+
+## Copy the SeaweedFS container
+cp /path/to/seaweedfs.container ~/.config/containers/systemd/seaweedfs.container
+
+## Copy Parseable containers
+cp /path/to/parseable-prism.container ~/.config/containers/systemd/parseable-prism.container
+cp /path/to/parseable-ingest-one.container ~/.config/containers/systemd/parseable-ingest-one.container
+cp /path/to/parseable-query-one.container ~/.config/containers/systemd/parseable-query-one.container
+
 ```
 
 ## Step 2: Configure environment secrets
@@ -40,30 +59,7 @@ chmod 600 ~/.config/containers/systemd/env
 
 Note: Open ~/.config/containers/systemd/env in your editor and update all CHANGE_ME values before proceeding.
 
-## Step 3: Prepare Quadlet unit files
-
-Move the unit files to the quadlet directory.
-
-```bash
-## Setup all the volumes
-cp /path/to/ingest-staging.volume ~/.config/containers/systemd/ingest-staging.volume
-cp /path/to/query-hot-tier.volume ~/.config/containers/systemd/query-hot-tier.volume
-cp /path/to/seaweedfs-data.volume ~/.config/containers/systemd/seaweedfs-data.volume
-
-## Setup internal network
-cp /path/to/parseable-internal.network ~/.config/containers/systemd/parseable-internal.network
-
-## Setup SeaweedFS 
-cp /path/to/seaweedfs.container ~/.config/containers/systemd/seaweedfs.container
-
-## Setup Parseable
-cp /path/to/parseable-prism.container ~/.config/containers/systemd/parseable-prism.container
-cp /path/to/parseable-ingest-one.container ~/.config/containers/systemd/parseable-ingest-one.container
-cp /path/to/parseable-query-one.container ~/.config/containers/systemd/parseable-query-one.container
-
-```
-
-## Step 4: Pre pull images
+## Step 3: Pre pull images
 
 Download the images beforehand so systemd does not appear stuck while pulling large layers:
 
@@ -72,7 +68,7 @@ podman pull docker.io/chrislusf/seaweedfs:4.52
 podman pull quay.io/parseablehq/parseable-enterprise:v3.2.7
 ```
 
-## Step 5: Start the Services
+## Step 4: Start the Services
 
 Important: Do not run systemctl --user enable on Quadlet units—they are automatically enabled on boot via the [Install] section when generated.
 
