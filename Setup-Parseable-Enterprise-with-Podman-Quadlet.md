@@ -1,7 +1,6 @@
 ## Prerequisites
 
 * Podman (v4.4+ with Quadlet support) and systemd installed.
-* Your valid Parseable Enterprise license files: parseable_license.json and parseable_license.sig.
 * Available host ports: 8000, 8010–8012, and 8020–8022.
 
 ## Step 1: Prepare the Quadlet directory & files
