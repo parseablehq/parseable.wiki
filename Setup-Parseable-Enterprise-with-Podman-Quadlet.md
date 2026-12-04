@@ -11,10 +11,6 @@ Create the rootless systemd Quadlet directory. Copy your license files and the u
 ```bash
 mkdir -p ~/.config/containers/systemd
 
-## Copy the license files
-cp /path/to/parseable_license.json ~/.config/containers/systemd/
-cp /path/to/parseable_license.sig ~/.config/containers/systemd/
-
 ## Copy all the volume files
 cp /path/to/ingest-staging.volume ~/.config/containers/systemd/ingest-staging.volume
 cp /path/to/query-hot-tier.volume ~/.config/containers/systemd/query-hot-tier.volume
