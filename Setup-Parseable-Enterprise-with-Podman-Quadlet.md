@@ -5,7 +5,7 @@
 
 ## Step 1: Prepare the Quadlet directory & files
 
-Create the rootless systemd Quadlet directory. Copy your license files and the unit files into it:
+Create the rootless systemd Quadlet directory. Copy your unit files into it:
 
 ```bash
 mkdir -p ~/.config/containers/systemd
